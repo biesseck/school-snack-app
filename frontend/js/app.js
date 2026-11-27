@@ -1,5 +1,10 @@
-// Base URL for API (Change if testing across local Wi-Fi network)
-const API_BASE_URL = "http://localhost:8000";
+// Base URLs for API (Change if testing across local Wi-Fi network)
+const API_URLS = [
+  "http://localhost:8000",
+  "http://192.168.137.1:8000",
+];
+
+let activeBaseUrl = API_URLS[0];
 
 // let currentTab = 'scan';
 let currentTab = 'manual';
@@ -10,17 +15,37 @@ document.addEventListener('DOMContentLoaded', () => {
   // initScanner();
 });
 
-// Check if FastAPI backend is online
-async function checkBackendHealth() {
-  const statusEl = document.getElementById('api-status');
-  try {
-    const res = await fetch(`${API_BASE_URL}/`);
-    if (res.ok) {
-      statusEl.textContent = "Online";
-      statusEl.className = "font-mono text-emerald-600 font-semibold";
-    } else {
-      throw new Error();
+async function fetchWithFallback(path, options = {}, timeoutMs = 2000) {
+  let lastError;
+
+  for (const baseUrl of API_URLS) {
+    try {
+      const res = await fetch(`${baseUrl}${path}`, {
+        ...options,
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+
+      activeBaseUrl = baseUrl;
+      return res;
+    } catch (err) {
+      lastError = err;
     }
+  }
+
+  throw lastError;
+}
+
+async function checkBackendHealth() {
+  const statusEl = document.getElementById("api-status");
+
+  try {
+    await fetchWithFallback("/");
+    statusEl.textContent = `Online (${activeBaseUrl})`;
+    statusEl.className = "font-mono text-emerald-600 font-semibold";
   } catch (err) {
     statusEl.textContent = "Offline / Unreachable";
     statusEl.className = "font-mono text-rose-600 font-semibold";
