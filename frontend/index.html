@@ -10,7 +10,7 @@
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="bg-slate-100 min-h-screen text-slate-800 flex flex-col items-center p-4">
+<body class="bg-slate-100 h-dvh overflow-hidden text-slate-800 flex flex-col items-center p-4">
 
   <!-- Header -->
   <header class="w-full max-w-md bg-indigo-600 text-white p-4 rounded-xl shadow-md text-center mb-4">
@@ -19,7 +19,7 @@
   </header>
 
   <!-- Main Content Container -->
-  <main class="w-full max-w-md bg-white rounded-xl shadow-md p-4 flex-1 flex flex-col justify-between">
+  <main class="w-full max-w-md bg-white rounded-xl shadow-md p-4 flex-1 min-h-0 flex flex-col justify-between">
     
     <!-- Status Feedback Banner -->
     <div id="status-card" class="hidden mb-4 p-4 rounded-lg text-center font-medium shadow-inner">
@@ -61,7 +61,7 @@
     </section>
 
     <!-- Navigation Tabs -->
-    <nav class="w-full max-w-md flex bg-white rounded-xl shadow p-1 mb-4 space-x-1">
+    <nav class="w-full max-w-md flex bg-white rounded-xl shadow p-1 space-x-1">
       <button id="tab-manual" onclick="switchTab('manual')" class="flex-1 py-2 text-sm font-semibold rounded-lg bg-indigo-600 text-white transition shadow">
         ⌨️ Manual ID
       </button>
