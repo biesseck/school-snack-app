@@ -47,7 +47,7 @@ async function checkBackendHealth() {
     statusEl.textContent = `Online (${activeBaseUrl})`;
     statusEl.className = "font-mono text-emerald-600 font-semibold";
   } catch (err) {
-    statusEl.textContent = "Offline / Unreachable";
+    statusEl.textContent = `Offline (${activeBaseUrl})`;
     statusEl.className = "font-mono text-rose-600 font-semibold";
   }
 }
@@ -112,7 +112,7 @@ async function sendDeliveryRecord(studentId) {
   isProcessing = true;
 
   try {
-    const res = await fetch(`${API_BASE_URL}/api/deliver`, {
+    const res = await fetch(`${activeBaseUrl}/api/deliver`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ student_id: studentId, staff_user: "Staff-Mobile" })
@@ -149,5 +149,5 @@ function submitManualDelivery() {
 
 // Trigger printable PDF download from API
 function downloadPDF() {
-  window.open(`${API_BASE_URL}/api/generate-pdf`, '_blank');
+  window.open(`${activeBaseUrl}/api/generate-pdf`, '_blank');
 }
