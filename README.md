@@ -37,7 +37,6 @@ Abra o terminal ou prompt de comando e execute:
 
 ```bash
 git clone https://github.com/biesseck/school-snack-app.git
-cd school-snack-app
 ```
 
 ---
@@ -48,7 +47,7 @@ O backend utiliza arquivos **CSV** locais para armazenar os dados. Não é neces
 
 1. Abra o terminal e navegue até a pasta `backend/`:
    ```bash
-   cd backend
+   cd school-snack-app/backend
    ```
 
 2. Crie e ative o ambiente Conda do backend:
