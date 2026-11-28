@@ -88,7 +88,9 @@ O backend utiliza arquivos **CSV** locais para armazenar os dados. Não é neces
    npx serve -l 3000
    ```
 
-4. Acesse a aplicação no navegador do seu computador:
+4. Desativar o Firewall do Windows (ou adicionar regras de entrada permitindo conexões nas portas `3000` e `8000`)
+
+5. Acesse a aplicação no navegador do seu computador:
    ```text
    http://localhost:3000
    ```
@@ -99,12 +101,12 @@ O backend utiliza arquivos **CSV** locais para armazenar os dados. Não é neces
 
 Para testar o escaneamento de QR Code pela câmera de um smartphone conectado à mesma rede Wi-Fi do seu computador:
 
-1. Descubra o IP local da sua máquina (ex: `192.168.1.50`).
-2. No celular, acesse `http://192.168.1.50:3000`.
+1. Descubra o IP local da sua máquina (ex: `192.168.137.1`).
+2. No celular, acesse `http://192.168.137.1:3000`.
 3. **Liberar uso da câmera no Google Chrome (Android):**
    * No Chrome do celular, acesse `chrome://flags`.
    * Busque por `unsafely-treat-insecure-origin-as-secure`.
-   * Ative o parâmetro (**Enabled**) e insira o endereço completo do frontend: `http://192.168.1.50:3000`.
+   * Ative o parâmetro (**Enabled**) e insira o endereço completo do frontend: `http://192.168.137.1:3000`.
    * Clique no botão **Relaunch** no canto inferior da tela. Ao reabrir o navegador, a permissão da câmera funcionará normalmente.
 
 ---
