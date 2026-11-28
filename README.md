@@ -24,7 +24,7 @@ Antes de iniciar, certifique-se de ter instalado em sua máquina:
 conda init
 ```
 
-3. Agora feche e abra o Terminal do Windows novamente. Agora seu terminal deverá aparecer da seguinte forma
+3. Agora feche e abra o Terminal do Windows novamente. Seu terminal deverá mostrar ```(base)``` na parte inicial, da seguinte forma:
 ```bash
 (base) PS C:\Users\<usuario>
 ```
