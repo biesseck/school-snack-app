@@ -88,7 +88,7 @@ O backend utiliza arquivos **CSV** locais para armazenar os dados. Não é neces
    npx serve -l 3000
    ```
 
-4. Desativar o Firewall do Windows (ou adicionar regras de entrada permitindo conexões nas portas `3000` e `8000`)
+4. Desativar o Firewall do Windows (ou adicionar regras de entrada permitindo conexões TCP nas portas `3000` e `8000`)
 
 5. Acesse a aplicação no navegador do seu computador:
    ```text
