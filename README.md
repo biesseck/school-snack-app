@@ -17,8 +17,14 @@ Antes de iniciar, certifique-se de ter instalado em sua máquina:
 ## 🛠️ Passo a Passo de Configuração
 
 ### 1. Configurar o PATH do Conda (Windows)
-Caso utilize Windows e o comando `conda` não seja reconhecido no terminal, adicione o seguinte caminho à Variável de Ambiente `PATH`:
-`C:\ProgramData\anaconda3\condabin`
+1. Caso utilize Windows e o comando `conda` não seja reconhecido no terminal, adicione o seguinte caminho à Variável de Ambiente `PATH`: `C:\ProgramData\anaconda3\condabin`
+
+2. Configurar a inicialização do conda:
+```bash
+conda init
+```
+
+3. Agora feche e abra o Terminal do Windows novamente!
 
 ---
 
