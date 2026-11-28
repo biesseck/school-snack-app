@@ -9,8 +9,8 @@ Aplicação web para controle e gestão da entrega de lanches escolares por meio
 Antes de iniciar, certifique-se de ter instalado em sua máquina:
 
 * **Git** ([Download](https://git-scm.com/))
-* **Miniconda** ou **Anaconda** ([Download](https://docs.conda.io/en/latest/miniconda.html))
-* **Node.js** (versão 20 ou superior recomendada, para o servidor do frontend)
+* **Anaconda** ([Download](https://www.anaconda.com/download/success?reg=skipped&path=distribution))
+* **Node.js (>=20)** ([Download](https://nodejs.org/en/download))
 
 ---
 
